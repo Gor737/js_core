@@ -41,12 +41,21 @@ class ProxyWeather implements Weather {
     }
 
     getTemperature(city: string): number {
-        console.log('From proxy object ...');
+        console.log(`From Proxy object ...`);
         if(!this.#cache.has(city)){
-            const temp = this.#origin.getTemperature(city);
-            this.#cache.set(city, temp);
+          const temperature = this.#origin.getTemperature(city);
+          this.#cache.set(city, temperature);
         }
-        
+
         return this.#cache.get(city)!;
     }
 }
+
+// ===== Tests =====
+const realWeather = new RealWeather();
+const weather = new ProxyWeather(realWeather);
+
+console.log(weather.getTemperature("Yerevan"));
+console.log(weather.getTemperature("Yerevan"));
+console.log(weather.getTemperature("Gyumri"));
+console.log(weather.getTemperature("Yerevan"));

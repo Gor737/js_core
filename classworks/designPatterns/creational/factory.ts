@@ -20,19 +20,25 @@
  * - channel-ը string է, ուստի "fax"-ը կանցնի, և սխալը կերևա միայն աշխատանքի ժամանակ
  */
 
-type Channel = 'email' | 'sms';
+type Channel = 'email' | 'sms' | 'telegram';
 
 interface Notifier {
   send(to: string, text: string): string;
 }
 
-class EmailNotifier {
+class TelegramNotifier implements Notifier {
+    send(to: string, text: string): string {
+        return `Telgram notification to ${to}: ${text}`;
+    }
+}
+
+class EmailNotifier implements Notifier{
     send(to: string, text: string): string {
         return `Email notification to ${to}: ${text}`
     }
 }
 
-class SmsNotifier {
+class SmsNotifier implements Notifier {
     send(to: string, text: string): string {
         return `Sms notification to ${to}: ${text}`
     }
@@ -45,6 +51,8 @@ class NotifierFactory {
                 return new EmailNotifier();
             case 'sms':
                 return new SmsNotifier();
+            case 'telegram':
+                return new TelegramNotifier();
         }
     }
 }

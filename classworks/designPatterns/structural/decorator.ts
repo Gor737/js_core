@@ -75,9 +75,25 @@ class CoffeeWithSyrop extends CoffeeDecorator {
     }
 
     cost(): number {
-        return 0;
+        return this.coffee.cost() + 100;
     }
     description(): string {
-        return ''
+        return this.coffee.description() + this.flavour;
     }
 }
+
+// ===== Tests =====
+const espresso = new Esspresso();
+console.log(espresso.description(), espresso.cost());       // Espresso 800
+
+const latte = new CoffeeWithMilk(new Esspresso());
+console.log(latte.description(), latte.cost());             // Espressomilk 1000
+
+const sweetLatte = new CoffeeWithSugar(new CoffeeWithMilk(new Esspresso()));
+console.log(sweetLatte.description(), sweetLatte.cost());   // Espressomilksugar 1050
+
+const doubleMilk = new CoffeeWithMilk(new CoffeeWithMilk(new Esspresso()));
+console.log(doubleMilk.description(), doubleMilk.cost());   // Espressomilkmilk 1200
+
+const vanilla = new CoffeeWithSyrop(new CoffeeWithMilk(new Esspresso()), "vanilla");
+console.log(vanilla.description(), vanilla.cost());         

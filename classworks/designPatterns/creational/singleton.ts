@@ -21,13 +21,26 @@
 
 
 class Logger {
+    static #instance: Logger | null = null;
+    name: string;
 
+    private constructor(name: string){
+        this.name = name;
+    }
+
+    static getInstance(name: string): Logger{
+        if(this.#instance === null){
+            this.#instance = new Logger(name);
+        }
+
+        return this.#instance;
+    }
 }
 
-// const instance1 = Logger.getInstance("Nushik");
-// const instance2 = Logger.getInstance("Nunufar");
+const instance1 = Logger.getInstance("Nushik");
+const instance2 = Logger.getInstance("Nunufar");
 
-// console.log(instance1);
-// console.log(instance2);
+console.log(instance1);
+console.log(instance2);
 
-// console.log(instance1 === instance2);
+console.log(instance1 === instance2);

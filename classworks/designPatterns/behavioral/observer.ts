@@ -22,34 +22,46 @@
  */
 
 interface ISubscriber {
-    upload(video: string): string;
+  update(video: string): string;
 }
 
 class Subscriber implements ISubscriber {
-    upload(video: string): string {
-        console.log(`notification about new video: ${video}`);
-        return video;
-    }
+  update(video: string): string {
+    console.log(`${video} is upload in channel ...`)
+    return `${video} is upload in channel`;
+  }
 }
 
 class ObserverChannel {
-    private name: string;
-    private subscribers: Subscriber[] = [];
+  private subscribers: Subscriber[] = [];
+  private name: string;
 
-    constructor (name: string ){
-        this.name = name;
-    }
+  constructor(name: string) {
+    this.name = name;
+  }
 
-    subscribe(subscriber: Subscriber){
-        this.subscribers.push(subscriber);
-    }
+  subscribe(subscriber: Subscriber) {
+    this.subscribers.push(subscriber);
+  }
 
-    unsubscribe(subscriber: Subscriber){
-        this.subscribers = this.subscribers.filter(s => s !== subscriber);
-    }
+  unsubscribe(subscriber: Subscriber) {
+    this.subscribers = this.subscribers.filter((s) => s !== subscriber);
+  }
 
-    upload(video: string){
-        console.log(`video ${video} uploaded`);
-        this.subscribers.forEach(s => s.upload(video));
-    }
+  upload(video: string) {
+    console.log(`${video} is upload from channel: ${this.name}`);
+    this.subscribers.forEach(s => s.update(video));
+  }
 }
+
+// ===== Tests =====
+const channel = new ObserverChannel("JS Academy");
+const ani = new Subscriber();
+const aram = new Subscriber();
+
+channel.subscribe(ani);
+channel.subscribe(aram);
+channel.upload("Design Patterns");
+
+channel.unsubscribe(ani);
+channel.upload("SOLID");
